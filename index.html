@@ -3,48 +3,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Quadros</title>
+    <title>Painel de Quadros - Quadro de Ideias</title>
     <link rel="icon" href="./assets/images/image.png" type="image/png">
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/skin.css">
+    
+    <!-- Ordem estrita de carregamento do CSS (/webspecs) -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/var.css">
+    <link rel="stylesheet" href="css/skin.css">
+    
+    <!-- Entry point JS como ES Module -->
+    <script type="module" src="js/main.js"></script>
 </head>
 <body>
 
-    <div id="sidebar">
-        <button id="home-btn"><img src="assets/images/image.png" alt="Home"></button>
-        <div id="sidebar-header">
+    <aside id="sidebar" aria-label="Navegação dos Quadros">
+        <button id="home-btn" title="Voltar ao início" aria-label="Home">
+            <img src="assets/images/image.png" alt="Logo Quadro de Ideias">
+        </button>
+        
+        <header id="sidebar-header">
             <h2>Quadros</h2>
-        </div>
-        <ul id="menu">
-            <li><a href="quadro-de-desenho.html" class="nav-link"><img class="img_link" src="assets/images/imageqd.png" alt="Icone Quadro de Desenho"><span class="link-text">Quadro de Desenho</span></a></li>
-            <li><a href="quadro-de-ideias.html" class="nav-link"><img class="img_link" src="assets/images/imageqi.png" alt="Icone Quadro de Ideias"><span class="link-text">Quadro de Ideias</span></a></li>
-            <li><a href="quadro-de-postits.html" class="nav-link"><img class="img_link" src="assets/images/imageqp.png" alt="Icone Quadro de Post-its"><span class="link-text">Quadro de Post-its</span></a></li>
-        </ul>
-    </div>
+        </header>
 
-    <div id="main-content">
-        <iframe id="content-frame" name="content-frame" src="about:blank"></iframe>
-    </div>
+        <nav>
+            <ul id="menu">
+                <li>
+                    <a href="quadro-de-desenho.html" class="nav-link">
+                        <img class="img_link" src="assets/images/imageqd.png" alt="Ícone Quadro de Desenho">
+                        <span class="link-text">Quadro de Desenho</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="quadro-de-ideias.html" class="nav-link">
+                        <img class="img_link" src="assets/images/imageqi.png" alt="Ícone Quadro de Ideias">
+                        <span class="link-text">Quadro de Ideias</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="quadro-de-postits.html" class="nav-link">
+                        <img class="img_link" src="assets/images/imageqp.png" alt="Ícone Quadro de Post-its">
+                        <span class="link-text">Quadro de Post-its</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+    </aside>
 
-    <script>
-        const sidebar = document.getElementById('sidebar');
-        const homeBtn = document.getElementById('home-btn');
-        const navLinks = document.querySelectorAll('.nav-link');
-        const contentFrame = document.getElementById('content-frame');
-        homeBtn.addEventListener('click', () => {
-            sidebar.classList.remove('collapsed');
-            contentFrame.src = 'about:blank';
-        });
-
-        navLinks.forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const url = this.getAttribute('href');
-                contentFrame.src = url;
-                sidebar.classList.add('collapsed');
-            });
-        });
-    </script>
+    <main id="main-content">
+        <iframe id="content-frame" name="content-frame" title="Visualizador do Quadro Selecionado" src="about:blank"></iframe>
+    </main>
 
 </body>
 </html>

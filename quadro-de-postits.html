@@ -3,33 +3,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Post-it To-Do List</title>
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/skinqp.css">
+    <title>Quadro de Post-its</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- Ordem estrita de carregamento do CSS (/webspecs) -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/var.css">
+    <link rel="stylesheet" href="css/skin.css">
+    
+    <!-- Módulo JS -->
+    <script type="module" src="js/quadro-postits.js"></script>
 </head>
-<body>
+<body class="page-postits">
 
-    <div id="toolbar" class="header">
+    <header id="toolbar" class="postits-header">
         <h1>Quadro de Post-its</h1>
+        
         <label for="noteColorPicker">Cor do Post-it:</label>
         <input type="color" id="noteColorPicker" value="#ffff00">
+        
         <label for="fontColorPicker">Cor da Fonte:</label>
         <input type="color" id="fontColorPicker" value="#000000">
-        <button id="addNoteBtn">Adicionar Lembrete</button>
+        
+        <button id="addNoteBtn" class="btn-success">Adicionar Lembrete <i class="bi bi-plus-lg"></i></button>
         <button id="showArchivedBtn">Ver Arquivados</button>
-    </div>
+    </header>
 
-    <div class="note-container" id="note-container">
-    </div>
+    <main id="note-container" class="note-container" aria-label="Lembretes Ativos"></main>
 
-    <div class="archived-notes-container" id="archived-notes-container" style="display: none;">
+    <section id="archived-notes-container" class="archived-notes-section" style="display: none;">
         <h2>Notas Arquivadas</h2>
-        <div class="note-container" id="archived-note-container">
-        </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/sortablejs@latest/Sortable.min.js"></script>
-    <script src="./assets/js/quadro-de-postits.js"></script>
+        <div id="archived-note-container" class="archived-note-container" aria-label="Lembretes Arquivados"></div>
+    </section>
 
 </body>
 </html>

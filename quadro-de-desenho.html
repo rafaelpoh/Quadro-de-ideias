@@ -1,42 +1,48 @@
 <!DOCTYPE html>
-<html lang="pt-br">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Quadro de Desenho</title>
-    <link
-      rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css"
-    />
-    <link rel="stylesheet" href="./assets/css/base.css" />
-    <link rel="stylesheet" href="./assets/css/skinqd.css" />
-  </head>
-  <body>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
+    
+    <!-- Ordem estrita de carregamento do CSS (/webspecs) -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/var.css">
+    <link rel="stylesheet" href="css/skin.css">
+    
+    <!-- Módulo JS -->
+    <script type="module" src="js/quadro-desenhos.js"></script>
+</head>
+<body class="page-drawing">
+
     <div id="orientation-warning">
-      <div>
-        <i class="bi bi-phone-landscape" style="font-size: 4rem; margin-bottom: 1rem; display: block;"></i>
-        <p>Por favor, gire seu dispositivo para a posição de paisagem para uma melhor experiência.</p>
-      </div>
+        <div>
+            <i class="bi bi-phone-landscape" style="font-size: 4rem; margin-bottom: 1rem; display: block;"></i>
+            <p>Por favor, gire seu dispositivo para a posição de paisagem para uma melhor experiência.</p>
+        </div>
     </div>
-    <div id="toolbar">
-      <label for="colorPicker"><i class="bi bi-palette"></i>Cor:</label>
-      <input type="color" id="colorPicker" value="#000000" />
 
-      <span class="separator"></span>
+    <header id="toolbar" class="toolbar">
+        <label for="colorPicker"><i class="bi bi-palette"></i> Cor:</label>
+        <input type="color" id="colorPicker" value="#000000">
 
-      <button id="brush-tool">Pincel<i class="bi bi-brush"></i></button>
-      <button id="bucket-tool">Balde de Tinta<i class="bi bi-paint-bucket"></i></button>
-      <button id="eraser-tool">Borracha<i class="bi bi-eraser"></i></button>
-      <button id="line-tool">Linha<i class="bi bi-slash-lg"></i></button>
+        <span class="separator"></span>
 
-      <span class="separator"></span>
+        <button id="brush-tool" data-tool="brush">Pincel <i class="bi bi-brush"></i></button>
+        <button id="bucket-tool" data-tool="bucket">Balde de Tinta <i class="bi bi-paint-bucket"></i></button>
+        <button id="eraser-tool" data-tool="eraser">Borracha <i class="bi bi-eraser"></i></button>
+        <button id="line-tool" data-tool="line">Linha <i class="bi bi-slash-lg"></i></button>
 
-      <button id="undo-button">Desfazer <i class="bi bi-arrow-90deg-left"></i></button>
-      <button id="saveLocalButton">Salvar no Navegador <i class="bi bi-cloud-arrow-up"></i></button>
-      <button id="saveButton">Baixar Desenho<i class="bi bi-floppy"></i></button>
-      <button id="clear-canvas" class="clear-btn-isolated">Limpar Quadro<i class="bi bi-plus-square"></i></button>
-    </div>
+        <span class="separator"></span>
+
+        <button id="undo-button">Desfazer <i class="bi bi-arrow-90deg-left"></i></button>
+        <button id="saveLocalButton">Salvar no Navegador <i class="bi bi-cloud-arrow-up"></i></button>
+        <button id="saveButton">Baixar Desenho <i class="bi bi-floppy"></i></button>
+        <button id="clear-canvas" class="clear-btn-isolated">Limpar Quadro <i class="bi bi-plus-square"></i></button>
+    </header>
+
     <canvas id="drawingCanvas"></canvas>
-    <script src="./assets/js/quadro-de-desenhos.js"></script>
-  </body>
+
+</body>
 </html>

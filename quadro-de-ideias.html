@@ -1,19 +1,28 @@
 <!DOCTYPE html>
-<html lang="pt-br">
+<html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bloco de Notas Local</title>
+    <title>Quadro de Ideias - Bloco de Notas</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.1/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="./assets/css/base.css">
-    <link rel="stylesheet" href="./assets/css/skinqi.css">
+    
+    <!-- Ordem estrita de carregamento do CSS (/webspecs) -->
+    <link rel="stylesheet" href="css/reset.css">
+    <link rel="stylesheet" href="css/var.css">
+    <link rel="stylesheet" href="css/skin.css">
+    
+    <!-- Módulo JS -->
+    <script type="module" src="js/quadro-ideias.js"></script>
 </head>
-<body>
-    <div id="toolbar">
-        <label id="colorPickerLabel" for="textColorPicker">Cor do Texto:</label>
+<body class="page-ideas">
+
+    <header id="toolbar" class="toolbar">
+        <label id="colorPickerLabel" for="textColorPicker"><i class="bi bi-palette"></i> Cor do Texto:</label>
         <input type="color" id="textColorPicker" value="#000000">
+
         <span class="separator"></span>
-        <label for="fontSizeSelector">Tamanho:</label>
+
+        <label for="fontSizeSelector"><i class="bi bi-type"></i> Tamanho:</label>
         <select id="fontSizeSelector">
             <option value="2">Pequeno</option>
             <option value="3" selected>Normal</option>
@@ -21,15 +30,18 @@
             <option value="5">Grande</option>
             <option value="6">Extra Grande</option>
         </select>
+
         <span class="separator"></span>
-        <button id="saveButton">Salvar</button>
-        <button id="clearButton" class="clear-btn-isolated">Limpar</button>
+
+        <button id="saveButton">Salvar <i class="bi bi-cloud-arrow-up"></i></button>
+        <button id="clearButton" class="clear-btn-isolated">Limpar <i class="bi bi-trash"></i></button>
         <div class="loading-spinner"></div>
-    </div>
-    <div class="container">
-        <h1>Meu Quadro de Ideias</h1>
-        <div id="notebook" contenteditable="true" class="notebook-editor"></div>
-    </div>
-    <script src="./assets/js/quadro-de-ideias.js"></script>
+    </header>
+
+    <main class="ideas-container">
+        <h1 class="ideas-title">Meu Quadro de Ideias</h1>
+        <div id="notebook" contenteditable="true" class="notebook-editor" role="textbox" aria-multiline="true" aria-label="Editor do Quadro de Ideias"></div>
+    </main>
+
 </body>
 </html>

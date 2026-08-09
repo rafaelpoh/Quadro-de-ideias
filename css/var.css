@@ -1,0 +1,96 @@
+/* ==========================================================================
+   CSS VARIABLES & DESIGN TOKENS (/css/var.css)
+   Exclusivamente variáveis no pseudo-seletor :root
+   ========================================================================== */
+
+:root {
+  /* Cores Neutras e Backgrounds */
+  --color-bg-main: #f0f2f5;
+  --color-bg-sidebar: #f4f4f4;
+  --color-bg-surface: #ffffff;
+  --color-bg-toolbar: #f8f9fa;
+  --color-bg-postits: #f0e68c;
+  --color-bg-postit-default: #ffffa5;
+  --color-bg-hover: #e9ecef;
+  --color-bg-active: #e7f3ff;
+  --color-bg-overlay: rgba(0, 0, 0, 0.85);
+
+  /* Cores de Texto e Ícones */
+  --color-text-main: #212529;
+  --color-text-muted: #6c757d;
+  --color-text-placeholder: #adb5bd;
+  --color-text-postit: #4b4b4b;
+  --color-text-inverse: #ffffff;
+
+  /* Cores Primárias e Interativas */
+  --color-primary: #0d6efd;
+  --color-primary-hover: #0b5ed7;
+  --color-success: #198754;
+  --color-success-hover: #157347;
+  --color-danger: #dc3545;
+  --color-danger-hover: #bb2d3b;
+  --color-warning: #ffc107;
+
+  /* Bordas e Divisores */
+  --color-border-light: #e9ecef;
+  --color-border-main: #dee2e6;
+  --color-border-dark: #ced4da;
+  --border-radius-sm: 4px;
+  --border-radius-md: 8px;
+  --border-radius-lg: 12px;
+  --border-radius-pill: 50px;
+  --border-radius-circle: 50%;
+
+  /* Tipografia */
+  --font-family-base: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-handwriting: 'Caveat', cursive, var(--font-family-base);
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-md: 1rem;
+  --font-size-lg: 1.25rem;
+  --font-size-xl: 1.5rem;
+  --font-size-2xl: 2rem;
+  --font-size-3xl: 3rem;
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Espaçamentos (Design Tokens) */
+  --spacing-3xs: 2px;
+  --spacing-2xs: 4px;
+  --spacing-xs: 8px;
+  --spacing-sm: 12px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  --spacing-2xl: 48px;
+
+  /* Dimensões */
+  --sidebar-width-expanded: 260px;
+  --sidebar-width-collapsed: 80px;
+  --header-height: 60px;
+
+  /* Sombras */
+  --shadow-sm: 0 2px 4px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 8px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 8px 16px rgba(0, 0, 0, 0.15);
+  --shadow-postit: 5px 5px 10px rgba(0, 0, 0, 0.25);
+  --shadow-postit-hover: 8px 8px 15px rgba(0, 0, 0, 0.35);
+
+  /* Transições e Animações */
+  --transition-fast: 0.15s ease;
+  --transition-normal: 0.25s ease;
+  --transition-slow: 0.4s ease;
+
+  /* Z-Index */
+  --z-index-dropdown: 100;
+  --z-index-sticky: 500;
+  --z-index-overlay: 1000;
+  --z-index-modal: 1050;
+
+  /* Breakpoints Mobile-First */
+  --breakpoint-mobile: 480px;
+  --breakpoint-tablet: 768px;
+  --breakpoint-desktop: 1024px;
+}
