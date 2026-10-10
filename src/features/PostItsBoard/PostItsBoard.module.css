@@ -1,0 +1,54 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-surface-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.boardArea {
+  flex: 1;
+  overflow-y: auto;
+  padding: var(--space-xl);
+  /* Textura suave de feltro/mural de estúdio */
+  background-image: 
+    radial-gradient(circle, var(--border-medium) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+.notesGrid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  align-items: flex-start;
+  min-height: 100%;
+}
+
+.emptyState {
+  margin: auto;
+  text-align: center;
+  max-width: 400px;
+  padding: var(--space-2xl) var(--space-lg);
+  background-color: var(--bg-surface);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-sm);
+  border: 1px dashed var(--border-medium);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-md);
+}
+
+.emptyTitle {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--text-primary);
+}
+
+.emptyDescription {
+  font-size: var(--font-size-sm);
+  color: var(--text-secondary);
+  line-height: 1.5;
+}

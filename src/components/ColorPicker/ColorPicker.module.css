@@ -1,0 +1,69 @@
+.container {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+}
+
+.label {
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.swatches {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+
+.swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  border: 2px solid var(--border-subtle);
+  cursor: pointer;
+  transition: transform var(--transition-fast), border-color var(--transition-fast);
+  padding: 0;
+  position: relative;
+}
+
+.swatch:hover {
+  transform: scale(1.15);
+  border-color: var(--border-focus);
+}
+
+.swatch.active {
+  border-color: var(--primary);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 2px var(--bg-surface), 0 0 0 4px var(--primary);
+}
+
+.customPickerWrapper {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: var(--radius-full);
+  border: 1px dashed var(--border-medium);
+  cursor: pointer;
+  background-color: var(--bg-surface-subtle);
+  transition: all var(--transition-fast);
+}
+
+.customPickerWrapper:hover {
+  border-color: var(--primary);
+  background-color: var(--primary-subtle);
+}
+
+.nativeInput {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}

@@ -1,57 +1,19 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Painel de Quadros - Quadro de Ideias</title>
-    <link rel="icon" href="./assets/images/image.png" type="image/png">
-    
-    <!-- Ordem estrita de carregamento do CSS (/webspecs) -->
-    <link rel="stylesheet" href="css/reset.css">
-    <link rel="stylesheet" href="css/var.css">
-    <link rel="stylesheet" href="css/skin.css">
-    
-    <!-- Entry point JS como ES Module -->
-    <script type="module" src="js/main.js"></script>
-</head>
-<body>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quadro de Ideias - Estúdio Criativo</title>
+    <meta name="description" content="Estúdio criativo completo para capturar ideias, desenhar livremente e organizar lembretes visuais em notas adesivas." />
+    <link rel="icon" href="/assets/images/image.png" type="image/png" />
 
-    <aside id="sidebar" aria-label="Navegação dos Quadros">
-        <button id="home-btn" title="Voltar ao início" aria-label="Home">
-            <img src="assets/images/image.png" alt="Logo Quadro de Ideias">
-        </button>
-        
-        <header id="sidebar-header">
-            <h2>Quadros</h2>
-        </header>
-
-        <nav>
-            <ul id="menu">
-                <li>
-                    <a href="quadro-de-desenho.html" class="nav-link">
-                        <img class="img_link" src="assets/images/imageqd.png" alt="Ícone Quadro de Desenho">
-                        <span class="link-text">Quadro de Desenho</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="quadro-de-ideias.html" class="nav-link">
-                        <img class="img_link" src="assets/images/imageqi.png" alt="Ícone Quadro de Ideias">
-                        <span class="link-text">Quadro de Ideias</span>
-                    </a>
-                </li>
-                <li>
-                    <a href="quadro-de-postits.html" class="nav-link">
-                        <img class="img_link" src="assets/images/imageqp.png" alt="Ícone Quadro de Post-its">
-                        <span class="link-text">Quadro de Post-its</span>
-                    </a>
-                </li>
-            </ul>
-        </nav>
-    </aside>
-
-    <main id="main-content">
-        <iframe id="content-frame" name="content-frame" title="Visualizador do Quadro Selecionado" src="about:blank"></iframe>
-    </main>
-
-</body>
+    <!-- Google Fonts: Inter para interface precisa e Caveat para notas manuscritas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>

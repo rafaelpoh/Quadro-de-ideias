@@ -1,0 +1,47 @@
+.container {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background-color: var(--bg-surface-subtle);
+  overflow: hidden;
+  position: relative;
+}
+
+.canvasWrapper {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+  background-color: var(--bg-surface);
+  /* Sutil grid de estúdio de desenho */
+  background-image: 
+    radial-gradient(circle, var(--border-subtle) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none; /* Desativa gestos do browser para desenho touch impecável */
+}
+
+/* Aviso de orientação para telas móveis verticais */
+.orientationBanner {
+  display: none;
+  background-color: var(--primary-subtle);
+  color: var(--primary-text);
+  font-size: var(--font-size-xs);
+  padding: var(--space-xs) var(--space-md);
+  text-align: center;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .orientationBanner {
+    display: block;
+  }
+}

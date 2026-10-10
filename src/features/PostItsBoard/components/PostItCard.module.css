@@ -1,0 +1,137 @@
+.card {
+  position: relative;
+  width: 240px;
+  min-height: 240px;
+  padding: var(--space-md);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-postit);
+  display: flex;
+  flex-direction: column;
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
+  cursor: grab;
+  user-select: none;
+  animation: popIn var(--transition-normal) ease-out;
+  border-top: 3px solid rgba(0, 0, 0, 0.08); /* Sombra de cola superior */
+}
+
+.card:hover {
+  box-shadow: var(--shadow-postit-lifted);
+  z-index: 10;
+}
+
+.card:active {
+  cursor: grabbing;
+}
+
+.card.dragging {
+  opacity: 0.45;
+  transform: scale(1.05) rotate(0deg) !important;
+  box-shadow: var(--shadow-xl);
+}
+
+.card.dragOver {
+  border: 2px dashed var(--primary);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-xs);
+  opacity: 0;
+  transition: opacity var(--transition-fast);
+}
+
+.card:hover .header,
+.card:focus-within .header {
+  opacity: 1;
+}
+
+.colorDots {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.colorDot {
+  width: 14px;
+  height: 14px;
+  border-radius: var(--radius-full);
+  border: 1px solid rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  padding: 0;
+  transition: transform var(--transition-fast);
+}
+
+.colorDot:hover {
+  transform: scale(1.2);
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.actionBtn {
+  width: 26px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-full);
+  background-color: rgba(0, 0, 0, 0.06);
+  border: none;
+  color: #334155;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+}
+
+.actionBtn:hover {
+  background-color: rgba(0, 0, 0, 0.15);
+  transform: scale(1.1);
+}
+
+.actionBtn.deleteBtn:hover {
+  background-color: var(--accent-danger);
+  color: var(--text-inverse);
+}
+
+.textarea {
+  flex: 1;
+  width: 100%;
+  height: 100%;
+  min-height: 160px;
+  background: transparent;
+  border: none;
+  resize: none;
+  outline: none;
+  font-family: var(--font-family-handwriting);
+  font-size: 1.25rem;
+  line-height: 1.4;
+  cursor: text;
+  word-break: break-word;
+}
+
+.textarea::placeholder {
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.footer {
+  display: flex;
+  justify-content: flex-end;
+  font-size: 0.65rem;
+  color: rgba(0, 0, 0, 0.4);
+  font-family: var(--font-family-base);
+  margin-top: 4px;
+}
+
+@keyframes popIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9) translateY(10px);
+  }
+  to {
+    opacity: 1;
+  }
+}

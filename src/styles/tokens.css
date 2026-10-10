@@ -1,0 +1,169 @@
+/* ==========================================================================
+   DESIGN TOKENS - QUADRO DE IDEIAS (STUDIO CRIATIVO)
+   ========================================================================== */
+
+:root {
+  /* Studio Light Theme (Padrão) */
+  --bg-app: #f8fafc;
+  --bg-sidebar: #ffffff;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #ffffff;
+  --bg-surface-subtle: #f1f5f9;
+  --bg-surface-hover: #f1f5f9;
+  --bg-input: #f8fafc;
+  --bg-active: #e2e8f0;
+  
+  --border-subtle: #e2e8f0;
+  --border-medium: #cbd5e1;
+  --border-focus: #6366f1;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #94a3b8;
+  --text-inverse: #ffffff;
+
+  /* Cores de Destaque / Primária */
+  --primary: #4f46e5;
+  --primary-hover: #4338ca;
+  --primary-subtle: #eef2ff;
+  --primary-text: #4338ca;
+
+  /* Semântica */
+  --accent-success: #10b981;
+  --accent-success-hover: #059669;
+  --accent-success-subtle: #ecfdf5;
+  --accent-danger: #ef4444;
+  --accent-danger-hover: #dc2626;
+  --accent-danger-subtle: #fef2f2;
+  --accent-warning: #f59e0b;
+  --accent-warning-subtle: #fffbeb;
+
+  /* Cores Táteis dos Post-its */
+  --postit-yellow: #fef08a;
+  --postit-yellow-text: #713f12;
+  --postit-pink: #fbcfe8;
+  --postit-pink-text: #831843;
+  --postit-blue: #bae6fd;
+  --postit-blue-text: #0c4a6e;
+  --postit-green: #bbf7d0;
+  --postit-green-text: #14532d;
+  --postit-purple: #e9d5ff;
+  --postit-purple-text: #581c87;
+  --postit-orange: #fed7aa;
+  --postit-orange-text: #7c2d12;
+
+  /* Tipografia */
+  --font-family-base: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-family-handwriting: "Caveat", cursive, var(--font-family-base);
+  --font-size-xs: 0.75rem;
+  --font-size-sm: 0.875rem;
+  --font-size-base: 1rem;
+  --font-size-lg: 1.125rem;
+  --font-size-xl: 1.25rem;
+  --font-size-2xl: 1.5rem;
+  --font-size-3xl: 2rem;
+
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+
+  /* Espaçamentos */
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 32px;
+  --space-2xl: 48px;
+
+  /* Raios de Borda */
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --radius-full: 9999px;
+
+  /* Sombras */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.08), 0 2px 4px -2px rgba(0, 0, 0, 0.05);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -4px rgba(0, 0, 0, 0.04);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.04);
+  --shadow-postit: 2px 5px 12px rgba(0, 0, 0, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+  --shadow-postit-lifted: 10px 18px 25px rgba(0, 0, 0, 0.15), 0 4px 8px rgba(0, 0, 0, 0.08);
+
+  /* Dimensões do Shell */
+  --sidebar-width-expanded: 260px;
+  --sidebar-width-collapsed: 76px;
+  --header-height: 64px;
+
+  /* Transições */
+  --transition-fast: 150ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-normal: 250ms cubic-bezier(0.16, 1, 0.3, 1);
+  --transition-slow: 350ms cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* Z-Index */
+  --z-sidebar: 100;
+  --z-toolbar: 90;
+  --z-drawer: 200;
+  --z-modal: 500;
+  --z-toast: 1000;
+}
+
+[data-theme="dark"] {
+  /* Studio Dark Theme */
+  --bg-app: #090d16;
+  --bg-sidebar: #0f172a;
+  --bg-surface: #131d35;
+  --bg-surface-elevated: #1e293b;
+  --bg-surface-subtle: #17223b;
+  --bg-surface-hover: #1e293b;
+  --bg-input: #0f172a;
+  --bg-active: #253350;
+
+  --border-subtle: #1e293b;
+  --border-medium: #334155;
+  --border-focus: #818cf8;
+
+  --text-primary: #f8fafc;
+  --text-secondary: #cbd5e1;
+  --text-muted: #64748b;
+  --text-inverse: #0f172a;
+
+  --primary: #6366f1;
+  --primary-hover: #4f46e5;
+  --primary-subtle: #1e1b4b;
+  --primary-text: #c7d2fe;
+
+  --accent-success: #34d399;
+  --accent-success-hover: #10b981;
+  --accent-success-subtle: #064e3b;
+  --accent-danger: #f87171;
+  --accent-danger-hover: #ef4444;
+  --accent-danger-subtle: #450a0a;
+  --accent-warning: #fbbf24;
+  --accent-warning-subtle: #451a03;
+
+  /* Post-its no Dark Mode com saturação calibrada e alto contraste */
+  --postit-yellow: #854d0e;
+  --postit-yellow-text: #fef9c3;
+  --postit-pink: #9d174d;
+  --postit-pink-text: #fce7f3;
+  --postit-blue: #075985;
+  --postit-blue-text: #e0f2fe;
+  --postit-green: #166534;
+  --postit-green-text: #dcfce7;
+  --postit-purple: #6b21a8;
+  --postit-purple-text: #f3e8ff;
+  --postit-orange: #9a3412;
+  --postit-orange-text: #ffedd5;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4), 0 2px 4px -2px rgba(0, 0, 0, 0.2);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.6), 0 8px 10px -6px rgba(0, 0, 0, 0.4);
+  --shadow-postit: 2px 5px 14px rgba(0, 0, 0, 0.5), 0 1px 3px rgba(0, 0, 0, 0.3);
+  --shadow-postit-lifted: 10px 20px 30px rgba(0, 0, 0, 0.7), 0 4px 8px rgba(0, 0, 0, 0.4);
+}
