@@ -242,6 +242,8 @@ export function useDrawingCanvas() {
       if (!parent) return;
 
       const rect = parent.getBoundingClientRect();
+      if (rect.width <= 0 || rect.height <= 0) return;
+
       const prevDataUrl = canvas.toDataURL('image/png');
 
       canvas.width = rect.width;

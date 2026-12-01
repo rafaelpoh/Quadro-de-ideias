@@ -21,19 +21,19 @@ const NAV_ITEMS: ReadonlyArray<BoardNavItem> = [
     id: 'drawing',
     label: 'Quadro de Desenho',
     description: 'Esboços, diagramas e pincel',
-    iconName: '/assets/images/imageqd.png',
+    iconName: './assets/images/imageqd.png',
   },
   {
     id: 'ideas',
     label: 'Quadro de Ideias',
     description: 'Anotações e bloco formatado',
-    iconName: '/assets/images/imageqi.png',
+    iconName: './assets/images/imageqi.png',
   },
   {
     id: 'postits',
     label: 'Quadro de Post-its',
     description: 'Lembretes e notas adesivas',
-    iconName: '/assets/images/imageqp.png',
+    iconName: './assets/images/imageqp.png',
   },
 ];
 
@@ -69,7 +69,7 @@ export const App: FC = () => {
         <header className={styles.sidebarHeader}>
           <div className={styles.brand}>
             <img
-              src="/assets/images/image.png"
+              src="./assets/images/image.png"
               alt="Logo Quadro de Ideias"
               className={styles.brandLogo}
               onError={(e) => {
