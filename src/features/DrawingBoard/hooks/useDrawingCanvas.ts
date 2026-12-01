@@ -17,6 +17,7 @@ export function useDrawingCanvas() {
   const isDrawingRef = useRef<boolean>(false);
   const lastPosRef = useRef<Point | null>(null);
   const lineStartPosRef = useRef<Point | null>(null);
+  const lineSnapshotRef = useRef<ImageData | null>(null);
   const historyRef = useRef<ImageData[]>([]);
   const historyIndexRef = useRef<number>(-1);
 
@@ -110,6 +111,7 @@ export function useDrawingCanvas() {
 
     if (tool === 'line') {
       lineStartPosRef.current = pos;
+      lineSnapshotRef.current = ctx.getImageData(0, 0, canvas.width, canvas.height);
     } else if (tool === 'brush') {
       pushHistory();
       ctx.save();
@@ -160,10 +162,9 @@ export function useDrawingCanvas() {
         eraseInCircle(ctx, x, y, strokeWidth * 2, rgba);
       });
     } else if (tool === 'line' && lineStartPosRef.current) {
-      // Pré-visualização da linha restaurando o snapshot
-      const currentSnapshot = historyRef.current[historyIndexRef.current];
-      if (currentSnapshot) {
-        ctx.putImageData(currentSnapshot, 0, 0);
+      // Pré-visualização da linha restaurando o snapshot capturado no início do traço
+      if (lineSnapshotRef.current) {
+        ctx.putImageData(lineSnapshotRef.current, 0, 0);
       }
       drawStraightLine(ctx, lineStartPosRef.current, pos, color, strokeWidth);
     }
@@ -179,8 +180,11 @@ export function useDrawingCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    if (tool === 'line' && lineStartPosRef.current && e) {
-      const pos = getEventPosition(e);
+    if (tool === 'line' && lineStartPosRef.current) {
+      const pos = (e ? getEventPosition(e) : null) ?? lastPosRef.current;
+      if (lineSnapshotRef.current) {
+        ctx.putImageData(lineSnapshotRef.current, 0, 0);
+      }
       if (pos) {
         pushHistory();
         drawStraightLine(ctx, lineStartPosRef.current, pos, color, strokeWidth);
@@ -190,6 +194,7 @@ export function useDrawingCanvas() {
     isDrawingRef.current = false;
     lastPosRef.current = null;
     lineStartPosRef.current = null;
+    lineSnapshotRef.current = null;
     saveToStorage();
   }, [tool, color, strokeWidth, getEventPosition, pushHistory, saveToStorage]);
 
@@ -217,9 +222,13 @@ export function useDrawingCanvas() {
     const ctx = canvas.getContext('2d');
     if (!ctx) return;
 
-    pushHistory();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     localStorage.removeItem(STORAGE_KEY_DRAWING);
+    lineSnapshotRef.current = null;
+    historyRef.current = [];
+    historyIndexRef.current = -1;
+    pushHistory();
+    setCanUndo(false);
     setSaveStatus('idle');
   }, [pushHistory]);
 
