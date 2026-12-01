@@ -15,6 +15,10 @@
   position: relative;
   overflow: hidden;
   cursor: crosshair;
+  touch-action: none;
+  overscroll-behavior: none;
+  user-select: none;
+  -webkit-user-select: none;
   background-color: var(--bg-surface);
   /* Sutil grid de estúdio de desenho */
   background-image: 
@@ -27,6 +31,8 @@
   width: 100%;
   height: 100%;
   touch-action: none; /* Desativa gestos do browser para desenho touch impecável */
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 /* Aviso de orientação para telas móveis verticais */

@@ -281,6 +281,24 @@ export function useDrawingCanvas() {
     };
   }, [pushHistory]);
 
+  // Bloqueia rolagem/zoom nativo do navegador ao tocar no canvas em dispositivos móveis
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+
+    const preventTouchScroll = (e: TouchEvent) => {
+      e.preventDefault();
+    };
+
+    canvas.addEventListener('touchstart', preventTouchScroll, { passive: false });
+    canvas.addEventListener('touchmove', preventTouchScroll, { passive: false });
+
+    return () => {
+      canvas.removeEventListener('touchstart', preventTouchScroll);
+      canvas.removeEventListener('touchmove', preventTouchScroll);
+    };
+  }, []);
+
   return {
     canvasRef,
     tool,
